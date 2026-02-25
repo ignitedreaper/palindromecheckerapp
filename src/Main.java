@@ -1,13 +1,28 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+void main() {// =====================
+// UC7 Deque
+// =====================
+  String dqStr="refer";
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
+  Deque<Character> deque=new LinkedList<>();
+
+  for(char c:dqStr.toCharArray())
+    deque.add(c);
+
+  boolean dqPalindrome=true;
+
+  while(deque.size()>1)
+  {
+    if(deque.removeFirst()!=deque.removeLast())
+    {
+      dqPalindrome=false;
+      break;
+    }
   }
+
+  if(dqPalindrome)
+    System.out.println("UC7: "+dqStr+" is Palindrome");
+  else
+    System.out.println("UC7: Not Palindrome");
 }
