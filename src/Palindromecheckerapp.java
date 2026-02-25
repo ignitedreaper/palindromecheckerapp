@@ -1,36 +1,27 @@
 import java.util.*;
 
-interface PalindromeStrategy {
+public class PalindromeCheckerApp {
 
-    boolean check(String text);
+    static boolean stackMethod(String text){
 
-}
+        Stack<Character> stack=new Stack<>();
 
-class StackStrategy implements PalindromeStrategy {
-
-    public boolean check(String text) {
-
-        Stack<Character> stack = new Stack<>();
-
-        for(char c : text.toCharArray())
+        for(char c:text.toCharArray())
             stack.push(c);
 
         String reversed="";
 
         while(!stack.isEmpty())
-            reversed += stack.pop();
+            reversed+=stack.pop();
 
         return text.equals(reversed);
     }
-}
 
-class DequeStrategy implements PalindromeStrategy {
+    static boolean dequeMethod(String text){
 
-    public boolean check(String text) {
+        Deque<Character> deque=new ArrayDeque<>();
 
-        Deque<Character> deque = new ArrayDeque<>();
-
-        for(char c : text.toCharArray())
+        for(char c:text.toCharArray())
             deque.addLast(c);
 
         while(deque.size()>1){
@@ -41,36 +32,26 @@ class DequeStrategy implements PalindromeStrategy {
 
         return true;
     }
-}
 
-public class PalindromeCheckerApp {
+    public static void main(String[] args){
 
-    public static void main(String[] args) {
+        String text="madamimadam";
 
-        Scanner sc = new Scanner(System.in);
+        System.out.println("UC13 Performance Comparison");
 
-        System.out.println("UC12 Strategy Pattern");
+        long start1=System.nanoTime();
+        boolean r1=stackMethod(text);
+        long end1=System.nanoTime();
 
-        System.out.print("Enter text: ");
-        String input = sc.nextLine();
+        long start2=System.nanoTime();
+        boolean r2=dequeMethod(text);
+        long end2=System.nanoTime();
 
-        System.out.println("1 Stack Strategy");
-        System.out.println("2 Deque Strategy");
+        System.out.println("Stack Result: "+r1);
+        System.out.println("Stack Time: "+(end1-start1)+" ns");
 
-        int choice = sc.nextInt();
-
-        PalindromeStrategy strategy;
-
-        if(choice==1)
-            strategy=new StackStrategy();
-        else
-            strategy=new DequeStrategy();
-
-        if(strategy.check(input))
-            System.out.println("Palindrome");
-        else
-            System.out.println("Not Palindrome");
-
-        sc.close();
+        System.out.println("Deque Result: "+r2);
+        System.out.println("Deque Time: "+(end2-start2)+" ns");
     }
 }
+
