@@ -1,4 +1,12 @@
-package PACKAGE_NAME;
+public class PalindromeCheckerApp {
 
-public class Palindromecheckerapp {
+    public static void main(String[] args) {
+
+        // UC1: Welcome Message
+        System.out.println("=================================");
+        System.out.println("   PALINDROME CHECKER APP");
+        System.out.println("   Version: 1.0");
+        System.out.println("=================================");
+
+    }
 }
